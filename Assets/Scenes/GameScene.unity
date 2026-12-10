@@ -14336,10 +14336,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 453b4ad391ce2a74ab670d16b0bcbd62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  enemiePrefab: {fileID: 1780727748359559320, guid: 54e53d23d98ee21478cc2fa087ec467d, type: 3}
-  spawnPoints:
-  - {fileID: 883993221}
+  ennemiPrefab: {fileID: 1780727748359559320, guid: 54e53d23d98ee21478cc2fa087ec467d, type: 3}
+  pointsDeSpawn:
   - {fileID: 477350359}
+  - {fileID: 883993221}
+  delaiPremiereVague: 10
+  delaiEntreVagues: 8
+  delaiEntreSpawns: 1
+  zombiesVague1: 5
+  zombiesParVagueSupp: 3
+  bonusVieParVague: 0.15
 --- !u!4 &1724112819 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7174662732773419803, guid: f3b1d97666d0bfc48b7e3f606baab5a8, type: 3}

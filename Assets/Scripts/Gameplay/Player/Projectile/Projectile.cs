@@ -98,11 +98,18 @@ namespace Unity.MP_FPS
             {
                 // We hit something! The precise impact point is in hitInfo.point
                 GameObject hitObject = hitInfo.collider.gameObject;
-
+                Debug.Log("[Projectile] touché : " + hitInfo.collider.name + " | layer : " + LayerMask.LayerToName(hitInfo.collider.gameObject.layer));
                 var projectileData = GhostGameObject.ReadGhostComponentData<ProjectileData>();
 
+                // Est-ce un zombie ? (testé en premier)
+                Ennemi ennemi = hitInfo.collider.GetComponentInParent<Ennemi>();
+
+                if (ennemi != null)
+                {
+                    HandleEnemyImpact(ennemi, hitInfo.point, weaponData);
+                }
                 // Check if the hit object is a player
-                if (hitObject.layer == LayerMask.NameToLayer("ServerPlayer"))
+                else if (hitObject.layer == LayerMask.NameToLayer("ServerPlayer"))
                 {
                     var world = GhostGameObject.World;
 
@@ -142,11 +149,37 @@ namespace Unity.MP_FPS
             }
         }
 
+        private void HandleEnemyImpact(Ennemi ennemiTouche, Vector3 impactPosition, WeaponData weaponData)
+        {
+            Debug.Log("[Projectile] HandleEnemyImpact appelé");
+            if (weaponData.Behavior == ProjectileBehavior.AreaOfEffect)
+            {
+                var colliders = UnityEngine.Physics.OverlapSphere(impactPosition, weaponData.AoeRadius,
+                    _hitLayerMask, QueryTriggerInteraction.Ignore);
+
+                var dejaTouches = new HashSet<Ennemi>();
+                foreach (var col in colliders)
+                {
+                    Ennemi e = col.GetComponentInParent<Ennemi>();
+                    if (e != null && dejaTouches.Add(e))
+                        e.PrendreDegats(weaponData.Damage);
+                }
+            }
+            else
+            {
+                ennemiTouche.PrendreDegats(weaponData.Damage);
+            }
+
+            DrawGizmoAtPosition(impactPosition);
+            GhostGameObject.DestroyEntity();
+        }
+
         private void HandleGeometryImpact(Vector3 impactPosition)
         {
             DrawGizmoAtPosition(impactPosition);
             GhostGameObject.DestroyEntity();
         }
+
 
         private void HandlePlayerImpact(GameObject hitObject, Vector3 impactPosition, World world,
             ProjectileData projectileData,

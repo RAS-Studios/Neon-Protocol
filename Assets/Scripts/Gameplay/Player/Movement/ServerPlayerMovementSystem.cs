@@ -330,8 +330,14 @@ namespace Unity.MP_FPS
                                             weaponData.HitscanRange,
                                             s_HitscanLayerMask))
                                     {
-                                        if (hit.collider.gameObject.layer == LayerMask.NameToLayer("ServerPlayer"))
-                                        {
+                                            Ennemi ennemi = hit.collider.GetComponentInParent<Ennemi>();
+
+                                            if (ennemi != null)
+                                            {
+                                                ennemi.PrendreDegats(weaponData.Damage);
+                                            }
+                                            else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("ServerPlayer"))
+                                            {
                                             if (GhostGameObject.TryFindGhostGameObject(hit.collider.gameObject,
                                                     out var hitGhostObject) &&
                                                 playerGhostLookup.HasComponent(hitGhostObject.LinkedEntity))
